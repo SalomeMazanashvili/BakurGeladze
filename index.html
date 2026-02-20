@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bakur Geladze — Sports Digital Marketing Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111114;
+    --surface2: #18181d;
+    --border: #222228;
+    --accent: #e8ff00;
+    --accent2: #ff4d1c;
+    --text: #f0f0ec;
+    --muted: #7a7a7f;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+    opacity: 0.5;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,11,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(232,255,0,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(255,77,28,0.05) 0%, transparent 50%);
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240,240,236,0.3);
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-role {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 340px;
+    line-height: 1.5;
+  }
+  .hero-role span {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,255,0,0.04);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .btn.primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    right: 48px;
+    bottom: 64px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollLine 2s 1.5s ease-in-out infinite;
+  }
+
+  /* Ticker */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 12px 0;
+    background: var(--surface);
+  }
+  .ticker-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0 24px;
+  }
+  .ticker-item.accent { color: var(--accent); }
+  .ticker-item .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    margin: 0 16px;
+    vertical-align: middle;
+  }
+
+  /* Sections */
+  section {
+    padding: 120px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 64px;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .about-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .about-text p + p { margin-top: 20px; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Experience */
+  .exp-full { max-width: 1200px; }
+  .exp-item {
+    border-top: 1px solid var(--border);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    gap: 40px;
+    align-items: start;
+    transition: background 0.25s;
+    cursor: none;
+  }
+  .exp-item:hover { background: rgba(232,255,0,0.015); }
+  .exp-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .exp-company {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exp-company a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .exp-company a:hover { text-decoration: underline; }
+  .exp-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  .exp-tags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 6px;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .skill-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-block:hover::after { transform: scaleX(1); }
+  .skill-block:hover { border-color: rgba(232,255,0,0.2); }
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .skill-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .skill-list {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    background: var(--surface2);
+    padding: 3px 10px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* Belive Feature */
+  .feature {
+    margin: 0;
+    padding: 80px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .feature-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .feature-label::before {
+    content: '▶';
+    font-size: 0.5rem;
+  }
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .feature-text {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .feature-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+  .metric {
+    background: var(--bg);
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .metric-val {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--accent);
+  }
+  .metric-name {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .feature-visual {
+    position: relative;
+  }
+  .platform-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .platform-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 32px;
+    width: 60px; height: 2px;
+    background: var(--accent);
+  }
+  .platform-name {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .platform-url {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .channel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .channel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .channel-name { color: var(--text); font-weight: 400; }
+  .channel-handle { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+
+  /* Contact */
+  .contact-section {
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding: 120px 48px;
+  }
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .contact-big {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 64px;
+  }
+  .contact-big .highlight { color: var(--accent); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s;
+    cursor: none;
+  }
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: rgba(232,255,0,0.03);
+  }
+  .contact-card:hover .contact-arrow { transform: translate(4px, -4px); }
+  .contact-platform {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-handle {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+  }
+  .contact-arrow {
+    font-size: 1.2rem;
+    margin-top: auto;
+    transition: transform 0.25s;
+    color: var(--accent);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .footer-right {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* Divider */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+    50%       { opacity: 0.4; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hover line underline for links */
+  a { cursor: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 48px; }
+    .hero-sub { flex-direction: column; gap: 24px; align-items: flex-start; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .exp-period { text-align: left; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .feature { padding: 60px 24px; }
+    .feature-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-section { padding: 80px 24px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-logo">B.G</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Sports Digital Marketing · Georgia · Available for new opportunities</div>
+  <h1 class="hero-name">
+    <span class="line1">BAKUR</span><br>
+    <span class="line2">GELADZE</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-role">
+      <span>Sports Digital Marketing Manager</span><br>
+      & Product Owner — building Georgia's premier sports media platform at <span>belive.ge</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn primary">Let's Talk</a>
+      <a href="#experience" class="btn">View Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Sports Marketing</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">Product Ownership</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Content Strategy</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">SEO & Growth</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Social Media</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">belive.ge</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Digital Analytics</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">Georgian Sports</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Sports Marketing</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">Product Ownership</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Content Strategy</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">SEO & Growth</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Social Media</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">belive.ge</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item">Digital Analytics</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+    <span class="ticker-item accent">Georgian Sports</span>
+    <span class="ticker-item"><span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title reveal">ABOUT</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a <strong>Sports Digital Marketing Manager & Product Owner</strong> with deep experience building and scaling sports media platforms in Georgia. My work sits at the crossroads of strategic marketing, digital product development, and passionate sports storytelling.
+      </p>
+      <p>
+        At <strong>belive.ge</strong>, I drive the full digital lifecycle — from shaping the product roadmap and user experience to crafting content strategies that resonate with Georgia's most dedicated sports fans. I live and breathe audience growth, brand positioning, and platform performance.
+      </p>
+      <p>
+        I thrive in fast-moving sports environments where every match, every result, and every trending story is an opportunity to engage, grow, and convert audiences into loyal communities.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years in Sports Digital</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Sports Verticals Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">360°</div>
+        <div class="stat-label">Platform & Marketing View</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">GEO</div>
+        <div class="stat-label">Market — Georgia #1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature: belive.ge -->
+<div class="feature">
+  <div class="feature-inner">
+    <div>
+      <div class="feature-label reveal">Flagship Project</div>
+      <h2 class="feature-title reveal">BUILDING GEORGIA'S SPORTS MEDIA HUB</h2>
+      <p class="feature-text reveal">
+        belive.ge is Georgia's leading sports news and media platform — covering football, rugby, tennis, basketball, MMA, and more. As Marketing Manager & Product Owner, I'm responsible for the platform's digital growth, product evolution, and community engagement across web and all social channels.
+      </p>
+      <div class="feature-metrics reveal">
+        <div class="metric">
+          <div class="metric-val">Multi</div>
+          <div class="metric-name">Sport Coverage</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Daily</div>
+          <div class="metric-name">Content Publishing</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Video</div>
+          <div class="metric-name">+ Written + Quizzes</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">GEO</div>
+          <div class="metric-name">Dominant Market</div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-visual reveal">
+      <div class="platform-card">
+        <div class="platform-name">belive.ge</div>
+        <div class="platform-url">→ belive.ge</div>
+        <div class="channel-list">
+          <div class="channel">
+            <span class="channel-name">Facebook</span>
+            <span class="channel-handle">@officialbelivege</span>
+          </div>
+          <div class="channel">
+            <span class="channel-name">YouTube</span>
+            <span class="channel-handle">@officialbelive</span>
+          </div>
+          <div class="channel">
+            <span class="channel-name">Instagram</span>
+            <span class="channel-handle">@belive.ge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Experience -->
+<section id="experience" style="max-width:100%;padding-left:48px;padding-right:48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Career</div>
+    <h2 class="section-title reveal">EXPERIENCE</h2>
+    <div>
+      <div class="exp-item reveal">
+        <div class="exp-num">01</div>
+        <div class="exp-content">
+          <div class="exp-role">Marketing Manager & Product Owner</div>
+          <div class="exp-company"><a href="https://belive.ge" target="_blank">belive.ge</a> — Georgia's #1 Sports Media Platform</div>
+          <p class="exp-desc">
+            Led end-to-end digital marketing and product strategy for Georgia's leading sports news platform. Responsible for driving audience growth, managing multi-channel social presence (Facebook, YouTube, Instagram), overseeing content strategy across 10+ sports verticals, and owning the product roadmap to continuously improve user experience and platform engagement.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">Product Management</span>
+            <span class="tag">Digital Marketing</span>
+            <span class="tag">Content Strategy</span>
+            <span class="tag">Social Media</span>
+            <span class="tag">SEO</span>
+            <span class="tag">Analytics</span>
+            <span class="tag">Audience Growth</span>
+          </div>
+        </div>
+        <div class="exp-period">Current Position<br>Tbilisi, Georgia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title reveal">SKILLS</h2>
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">DIGITAL MARKETING</div>
+      <p class="skill-desc">Building and executing full-funnel digital strategies that grow traffic, engagement, and brand authority in competitive sports markets.</p>
+      <div class="skill-list">
+        <span class="skill-pill">SEO/SEM</span>
+        <span class="skill-pill">Campaign Management</span>
+        <span class="skill-pill">Email Marketing</span>
+        <span class="skill-pill">Analytics</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">PRODUCT OWNERSHIP</div>
+      <p class="skill-desc">Defining product vision, managing backlogs, working with dev teams, and translating audience insights into platform features and improvements.</p>
+      <div class="skill-list">
+        <span class="skill-pill">Roadmapping</span>
+        <span class="skill-pill">Backlog Mgmt</span>
+        <span class="skill-pill">User Stories</span>
+        <span class="skill-pill">Agile/Scrum</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">SOCIAL MEDIA</div>
+      <p class="skill-desc">Managing multi-platform social presence with a deep understanding of sports fan behavior, trending sports moments, and community building.</p>
+      <div class="skill-list">
+        <span class="skill-pill">Facebook</span>
+        <span class="skill-pill">YouTube</span>
+        <span class="skill-pill">Instagram</span>
+        <span class="skill-pill">Content Calendar</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">SPORTS MARKETING</div>
+      <p class="skill-desc">Extensive knowledge of the sports media landscape — football, rugby, tennis, basketball, MMA, and more — enabling authentic and timely sports content marketing.</p>
+      <div class="skill-list">
+        <span class="skill-pill">Sports Media</span>
+        <span class="skill-pill">Fan Engagement</span>
+        <span class="skill-pill">Brand Building</span>
+        <span class="skill-pill">Partnerships</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">DATA & ANALYTICS</div>
+      <p class="skill-desc">Using data to drive decisions — from traffic analysis and content performance to user behavior insights and A/B testing for continuous improvement.</p>
+      <div class="skill-list">
+        <span class="skill-pill">Google Analytics</span>
+        <span class="skill-pill">Data Studio</span>
+        <span class="skill-pill">A/B Testing</span>
+        <span class="skill-pill">KPI Tracking</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">CONTENT STRATEGY</div>
+      <p class="skill-desc">Architecting editorial strategies that balance breaking news, long-form analysis, video, quizzes, and multimedia storytelling to maximize reach and retention.</p>
+      <div class="skill-list">
+        <span class="skill-pill">Editorial Planning</span>
+        <span class="skill-pill">Video Content</span>
+        <span class="skill-pill">Multimedia</span>
+        <span class="skill-pill">Copywriting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal">Let's Connect</div>
+    <h2 class="contact-big reveal">READY TO<br>WORK<br><span class="highlight">TOGETHER?</span></h2>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/bakur-geladze-738ba7174/" target="_blank">
+        <div class="contact-platform">LinkedIn</div>
+        <div class="contact-handle">Bakur Geladze</div>
+        <div class="contact-arrow">↗</div>
+      </a>
+      <a class="contact-card reveal" href="https://belive.ge" target="_blank">
+        <div class="contact-platform">Website</div>
+        <div class="contact-handle">belive.ge</div>
+        <div class="contact-arrow">↗</div>
+      </a>
+      <a class="contact-card reveal" href="https://www.facebook.com/officialbelivege" target="_blank">
+        <div class="contact-platform">Facebook</div>
+        <div class="contact-handle">@officialbelivege</div>
+        <div class="contact-arrow">↗</div>
+      </a>
+      <a class="contact-card reveal" href="https://www.youtube.com/@officialbelive" target="_blank">
+        <div class="contact-platform">YouTube</div>
+        <div class="contact-handle">@officialbelive</div>
+        <div class="contact-arrow">↗</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-left">© 2026 Bakur Geladze · Sports Digital Marketing Manager</div>
+  <div class="footer-right">Tbilisi, Georgia 🇬🇪</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Cursor hover
+  document.querySelectorAll('a, button, .skill-block, .stat-card, .contact-card, .exp-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+</script>
+</body>
+</html>
